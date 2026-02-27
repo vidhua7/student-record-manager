@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        input:focus {
+            border-color: #667eea;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            margin-bottom: 12px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .cancel {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .cancel:hover {
+            background: #ffcdd2;
+        }
+        .label {
+            color: #999;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ Edit Student</h1>
+        <p class="subtitle">Update student details below</p>
+
+        <div class="card">
+            <h3>📝 Student Details</h3>
+            <form action="/update/{{ student['id'] }}" method="POST">
+                <span class="label">Student Name</span>
+                <input type="text" name="name" value="{{ student['name'] }}" required>
+
+                <span class="label">Roll Number</span>
+                <input type="text" name="roll" value="{{ student['roll_number'] }}" required>
+
+                <span class="label">Branch</span>
+                <input type="text" name="branch" value="{{ student['branch'] }}" required>
+
+                <span class="label">Marks</span>
+                <input type="number" name="marks" value="{{ student['marks'] }}" required>
+
+                <button type="submit">✅ Update Student</button>
+                <a href="/" class="cancel">❌ Cancel</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
